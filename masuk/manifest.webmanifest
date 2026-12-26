@@ -1,0 +1,23 @@
+{
+ "id": "/masuk/",
+ "name": "Arkana e-Form",
+ "short_name": "Arkana e-Form",
+ "lang": "id",
+ "start_url": "/masuk/",
+ "scope": "/masuk/",
+ "display": "standalone",
+ "background_color": "#efedf7",
+ "theme_color": "#3b2a73",
+ "icons": [
+  {
+   "src": "ikon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "ikon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
