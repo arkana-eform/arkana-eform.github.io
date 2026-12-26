@@ -30,7 +30,7 @@ if(!/^[A-Za-z0-9_-]{6,40}$/.test(id)){
   document.getElementById("pesan").textContent="Link formulir tidak lengkap. Minta link lagi ke pengirimnya.\n\nThis form link is incomplete. Please ask the sender for a new one.";
 }else{
   var b=document.createElement("iframe");
-  b.id="bingkai";b.title="Formulir";b.allow="geolocation";
+  b.id="bingkai";b.title="Formulir";
   b.onload=function(){layar.remove()};
   b.src=APLIKASI+"?f="+encodeURIComponent(id);
   document.body.insertBefore(b,layar);
