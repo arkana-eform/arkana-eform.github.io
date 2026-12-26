@@ -34,6 +34,9 @@ if(!navigator.onLine){
 }else{
   var b=document.createElement("iframe");
   b.id="bingkai";b.title="Arkana e-Form";b.allow="clipboard-write; fullscreen";
+  // Laptop berskala Windows 125% atau 150% tampil seperti saat uji (lebar 1707). Memakai lebar layar,
+  // bukan devicePixelRatio, supaya zoom manual (Ctrl + dan -) tetap berfungsi
+  if(screen.width>=1000)b.style.zoom=Math.max(.7,Math.min(1,screen.width/1707));
   b.onload=function(){layar.remove()};
   b.src=APLIKASI;
   document.body.insertBefore(b,layar);
