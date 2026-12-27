@@ -6,7 +6,7 @@
  "start_url": "/masuk/",
  "scope": "/masuk/",
  "display": "standalone",
- "background_color": "#efedf7",
+ "background_color": "#3b2a73",
  "theme_color": "#3b2a73",
  "icons": [
   {
