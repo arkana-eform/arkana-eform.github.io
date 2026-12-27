@@ -43,7 +43,22 @@ if(!navigator.onLine){
   // Aplikasi memberi tahu begitu kartu loginnya terlihat. Tanpa kabar 8 detik sesudah termuat
   // (misalnya halaman kesalahan Google), layar tunggu tetap dibuka
   var buka=function(){layar.style.opacity=0;setTimeout(function(){layar.remove()},220)};
-  addEventListener("message",function(e){if(e.data==="arkana-eform-siap")buka()});
+  // Titipan login: Chrome membuang simpanan bingkai tanpa akun Google saat jendela ditutup, jadi disimpan di sini.
+  // Hanya untuk aplikasi di dalam bingkai ini. Jendela atau situs lain yang meminta tidak dijawab
+  var KUNCI="eform_sesi",bolehTitip=function(e){
+    if(e.origin!==new URL(APLIKASI).origin&&!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))return false;
+    for(var w=e.source,n=0;w&&n<6;w=w.parent,n++){if(w===b.contentWindow)return true;if(w===w.parent)break}
+    return false};
+  addEventListener("message",function(e){
+    if(e.data==="arkana-eform-siap"){buka();return}
+    if(!e.data||!e.data.eform||!bolehTitip(e))return;
+    var d=e.data,ada=null;try{ada=JSON.parse(localStorage.getItem(KUNCI)||"null")}catch(x){}
+    try{
+      if(d.eform==="minta")e.source.postMessage({eform:"sesi",sesi:ada},e.origin);
+      if(d.eform==="simpan"&&d.sesi&&d.sesi.id&&d.sesi.token)localStorage.setItem(KUNCI,JSON.stringify({id:String(d.sesi.id),token:String(d.sesi.token)}));
+      if(d.eform==="hapus"&&ada&&ada.token===d.token)localStorage.removeItem(KUNCI);
+    }catch(x){}
+  });
   b.onload=function(){setTimeout(buka,8000)};
   b.src=APLIKASI;
   document.body.insertBefore(b,layar);
